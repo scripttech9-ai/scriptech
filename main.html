@@ -1,936 +1,1541 @@
+LOGO_B64=$(base64 /mnt/user-data/uploads/photo_2026-06-04_15-39-20.jpg | tr -d '\n')
+QR_B64=$(base64 /mnt/user-data/uploads/Scriptech.png | tr -d '\n')
+
+cat > /mnt/user-data/outputs/scriptech.html << HTMLEOF
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Scriptech - Cover Page</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] h-[720px] mx-auto box-border
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scriptech – احنا نكتب، إنت تبتكر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1E7BFF;
+  --royal: #1458FF;
+  --purple: #7A3CFF;
+  --bg: #02022D;
+  --bg2: #040440;
+  --white: #FFFFFF;
+  --glass: rgba(30, 123, 255, 0.08);
+  --glass-border: rgba(30, 123, 255, 0.2);
 }
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
 }
-</style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
-.glow-blue {
-    box-shadow: 0 0 60px rgba(30, 123, 255, 0.4)
-    }
-.glow-purple {
-    box-shadow: 0 0 60px rgba(122, 60, 255, 0.3)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-<div class="ppt-slide flex flex-col justify-center items-center h-[720px]" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-10" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&h=720&fit=crop"/>
-</div>
-<div class="absolute top-0 left-0 w-full h-full" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.15) 0%, rgba(122, 60, 255, 0.15) 50%, rgba(2, 2, 45, 0.9) 100%)"></div>
-<div class="absolute top-0 left-0 w-full h-full opacity-20" style="background-image: linear-gradient(rgba(30, 123, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.1) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-20 right-40 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.3) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 left-40 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.25) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="relative z-10 text-center px-20 flex flex-col items-center justify-center">
-<div class="mb-12">
-<img alt="Scriptech Logo" class="h-32 object-contain drop-shadow-2xl" src="https://z-cdn-media.chatglm.cn/files/a5e5b08e-695e-450d-8563-fc11ecf20a91.jpg?auth_key=1880577316-a9b6eded2e264f0a9181c8bf09ad7ef6-0-fc6c5d50d3e988cb7f5aaf8c6f3fe05a" style="filter: drop-shadow(0 0 30px rgba(30, 123, 255, 0.6)) drop-shadow(0 0 60px rgba(122, 60, 255, 0.4))"/>
-</div>
-<h1 class="title-font text-7xl font-black text-white mb-8 leading-tight tracking-tight" style="text-shadow: 0 0 40px rgba(30, 123, 255, 0.5), 0 0 80px rgba(122, 60, 255, 0.3)">
-Scriptech
-</h1>
-<div class="w-64 h-1 mx-auto mb-8 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 20px rgba(30, 123, 255, 0.6), 0 0 40px rgba(122, 60, 255, 0.4)"></div>
-<h2 class="subtitle-font text-3xl font-bold mb-12 leading-relaxed" style="color: #FFF;
-letter-spacing: 1px">
-احنا نكتب، إنت تبتكر، والجمهور يُشاهد
-</h2>
-<p class="subtitle-font text-xl font-medium leading-relaxed max-w-4xl mx-auto" style="color: rgba(255, 255, 255, 0.85)">
-السلام عليكم. احنا الفريق اللي بيحوّل الأفكار إلى محتوى يشاهده الملايين.<br/>
-مش بنكتب بس، بنصنع اللي يخلّي الجمهور يفضل متفرج.
-</p>
-</div>
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-</div>
-</div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Scriptech - The Problem</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+
+/* CUSTOM CURSOR */
+#cursor {
+  position: fixed;
+  width: 12px; height: 12px;
+  background: var(--blue);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s;
+  mix-blend-mode: screen;
 }
+#cursor-glow {
+  position: fixed;
+  width: 300px; height: 300px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  background: radial-gradient(circle, rgba(30,123,255,0.12) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease;
 }
-</style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
+
+/* LOADING SCREEN */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#loader.hidden { opacity: 0; visibility: hidden; }
+
+.loader-logo {
+  width: 120px; height: 120px;
+  border-radius: 24px;
+  animation: logoReveal 1.2s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0;
+  transform: scale(0.5);
+  filter: drop-shadow(0 0 40px rgba(30,123,255,0.8));
+  margin-bottom: 28px;
+}
+@keyframes logoReveal {
+  to { opacity: 1; transform: scale(1); }
+}
+
+.loader-text {
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 6px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+.loader-bar {
+  width: 200px;
+  height: 2px;
+  background: rgba(255,255,255,0.1);
+  margin-top: 24px;
+  border-radius: 2px;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeIn 0.5s 1s forwards;
+}
+.loader-bar-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border-radius: 2px;
+  animation: barFill 1.5s 1s cubic-bezier(0.4,0,0.2,1) forwards;
+}
+@keyframes barFill { to { width: 100%; } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+/* CANVAS BACKGROUND */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  backdrop-filter: blur(20px);
+  background: rgba(2,2,45,0.6);
+  border-bottom: 1px solid rgba(30,123,255,0.1);
+  transition: all 0.3s;
+}
+nav.scrolled {
+  padding: 14px 60px;
+  background: rgba(2,2,45,0.9);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-logo img {
+  height: 40px;
+  filter: drop-shadow(0 0 12px rgba(30,123,255,0.5));
+}
+.nav-logo-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: color 0.3s;
+  letter-spacing: 0.5px;
+}
+.nav-links a:hover { color: var(--blue); }
+.nav-cta {
+  padding: 10px 28px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: white;
+  transition: all 0.3s;
+  box-shadow: 0 0 20px rgba(30,123,255,0.3);
+}
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 30px rgba(30,123,255,0.5);
+}
+
+/* SECTIONS */
+section {
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 800px; height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(122,60,255,0.15) 0%, rgba(30,123,255,0.08) 50%, transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: pulse 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse {
+  0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%,-50%) scale(1.1); opacity: 1; }
+}
+
+.hero-logo {
+  width: 100px; height: 100px;
+  border-radius: 20px;
+  margin-bottom: 40px;
+  filter: drop-shadow(0 0 30px rgba(30,123,255,0.6));
+  animation: float 3s ease-in-out infinite;
+  opacity: 0;
+  transform: translateY(30px);
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+.hero-logo.visible {
+  animation: float 3s ease-in-out infinite, fadeUpAnim 1s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+@keyframes fadeUpAnim {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-headline {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 900;
+  line-height: 1.15;
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-headline.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.hero-headline .line-1 { color: var(--white); }
+.hero-headline .line-2 {
+  background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+.hero-headline .line-3 { color: rgba(255,255,255,0.85); }
+
+.hero-sub {
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: rgba(255,255,255,0.6);
+  font-weight: 500;
+  margin-bottom: 56px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-sub.visible { opacity: 1; transform: translateY(0); }
+
+.hero-btns {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s 0.6s cubic-bezier(0.16,1,0.3,1);
+}
+.hero-btns.visible { opacity: 1; transform: translateY(0); }
+
+.btn-primary {
+  padding: 18px 48px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-radius: 100px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: white;
+  text-decoration: none;
+  transition: all 0.3s;
+  box-shadow: 0 0 30px rgba(30,123,255,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.btn-primary:hover::before { opacity: 1; }
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 40px rgba(30,123,255,0.6);
+}
+
+.btn-secondary {
+  padding: 18px 48px;
+  border: 1.5px solid rgba(30,123,255,0.4);
+  border-radius: 100px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none;
+  transition: all 0.3s;
+  backdrop-filter: blur(10px);
+  background: rgba(30,123,255,0.06);
+}
+.btn-secondary:hover {
+  border-color: var(--blue);
+  background: rgba(30,123,255,0.12);
+  transform: translateY(-3px);
+  color: white;
+}
+
+/* SECTION COMMON */
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 60px;
+}
+
+.section-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--blue);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.section-label.visible { opacity: 1; transform: translateY(0); }
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 900;
+  line-height: 1.2;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s 0.1s cubic-bezier(0.16,1,0.3,1);
+}
+.section-title.visible { opacity: 1; transform: translateY(0); }
+.section-title span {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.divider {
+  width: 60px; height: 3px;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  border-radius: 3px;
+  margin-bottom: 60px;
+  opacity: 0;
+  transition: all 0.7s 0.2s;
+}
+.divider.visible { opacity: 1; }
+
+/* PROBLEM SECTION */
+#problem { background: linear-gradient(180deg, var(--bg) 0%, #030335 100%); }
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+
 .problem-card {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.08) 0%, rgba(122, 60, 255, 0.08) 100%);
-    border: 1px solid rgba(30, 123, 255, 0.2);
-    transition: all 0.3s ease
-    }
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 36px 28px;
+  backdrop-filter: blur(20px);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.problem-card.visible { opacity: 1; transform: translateY(0); }
+.problem-card:nth-child(1) { transition-delay: 0s; }
+.problem-card:nth-child(2) { transition-delay: 0.1s; }
+.problem-card:nth-child(3) { transition-delay: 0.2s; }
+.problem-card:nth-child(4) { transition-delay: 0.3s; }
+
+.problem-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(30,123,255,0.05), rgba(122,60,255,0.05));
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.problem-card:hover::before { opacity: 1; }
 .problem-card:hover {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.15) 0%, rgba(122, 60, 255, 0.15) 100%);
-    border-color: rgba(30, 123, 255, 0.4);
-    transform: translatey(-5px)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-<div class="ppt-slide flex flex-col" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-5" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&h=720&fit=crop"/>
-</div>
-<div class="absolute top-0 left-0 w-full h-full opacity-15" style="background-image: linear-gradient(rgba(30, 123, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.08) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-40 left-60 w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 right-60 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-
-<div class="relative z-10 px-16 pt-12 pb-8">
-<h1 class="title-font text-[40px] font-black text-white mb-3" style="text-shadow: 0 0 30px rgba(30, 123, 255, 0.4)">المشكلة</h1>
-<div class="w-24 h-1 mb-6 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 15px rgba(30, 123, 255, 0.6)"></div>
-<p class="subtitle-font text-[20px] font-medium text-white mb-10" style="color: rgba(255, 255, 255, 0.85)">
-دلوقتي في 2026، صناع المحتوى بيعانوا من 4 مشاكل كبرى:
-</p>
-</div>
-
-<div class="relative z-10 flex-grow px-16 pb-16">
-<div class="grid grid-cols-2 gap-6 min-h-[420px]">
-<div class="problem-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-4">
-<i class="material-icons text-5xl ml-4" style="color: #1E7BFF;
-filter: drop-shadow(0 0 15px rgba(30, 123, 255, 0.6))">psychology_alt</i>
-<div class="flex-grow">
-<h3 class="title-font text-[24px] font-bold text-white mb-1">الإرهاق الإبداعي</h3>
-<p class="subtitle-font text-[16px]" style="color: rgba(255, 255, 255, 0.6)">وتكرار الأفكار</p>
-</div>
-</div>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="problem-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-4">
-<i class="material-icons text-5xl ml-4" style="color: #1458FF;
-filter: drop-shadow(0 0 15px rgba(20, 88, 255, 0.6))">trending_down</i>
-<div class="flex-grow">
-<h3 class="title-font text-[24px] font-bold text-white mb-1">نزول نسبة المشاهدين</h3>
-<p class="subtitle-font text-[16px]" style="color: rgba(255, 255, 255, 0.6)">اللي بيستكملوا الفيديو</p>
-</div>
-</div>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #1458FF 0%, transparent 100%)"></div>
-</div>
-
-<div class="problem-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-4">
-<i class="material-icons text-5xl ml-4" style="color: #7A3CFF;
-filter: drop-shadow(0 0 15px rgba(122, 60, 255, 0.6))">high_quality</i>
-<div class="flex-grow">
-<h3 class="title-font text-[24px] font-bold text-white mb-1">صعوبة الحفاظ على جودة عالية</h3>
-<p class="subtitle-font text-[16px]" style="color: rgba(255, 255, 255, 0.6)">في كل حلقة</p>
-</div>
-</div>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #7A3CFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="problem-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-4">
-<i class="material-icons text-5xl ml-4" style="color: #1E7BFF;
-filter: drop-shadow(0 0 15px rgba(30, 123, 255, 0.6))">schedule</i>
-<div class="flex-grow">
-<h3 class="title-font text-[24px] font-bold text-white mb-1">ضيق الوقت للبحث</h3>
-<p class="subtitle-font text-[16px]" style="color: rgba(255, 255, 255, 0.6)">والتحضير</p>
-</div>
-</div>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-</div>
-</div>
-
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-</div>
-</div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Scriptech - Who We Are</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+  border-color: rgba(30,123,255,0.4);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(30,123,255,0.15);
 }
+
+.card-icon {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(30,123,255,0.2), rgba(122,60,255,0.2));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  border: 1px solid rgba(30,123,255,0.3);
+  animation: iconGlow 3s ease-in-out infinite;
 }
-</style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
-.step-card {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.08) 0%, rgba(122, 60, 255, 0.08) 100%);
-    border: 1px solid rgba(30, 123, 255, 0.2);
-    transition: all 0.3s ease
-    }
-.step-card:hover {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.15) 0%, rgba(122, 60, 255, 0.15) 100%);
-    border-color: rgba(30, 123, 255, 0.4);
-    transform: translatey(-5px)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-<div class="ppt-slide flex flex-col" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-5" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&h=720&fit=crop"/>
-</div>
-<div class="absolute top-0 left-0 w-full h-full opacity-15" style="background-image: linear-gradient(rgba(30, 123, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.08) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-40 right-60 w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 left-60 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-
-<div class="relative z-10 px-16 pt-12 pb-6">
-<h1 class="title-font text-[40px] font-black text-white mb-3" style="text-shadow: 0 0 30px rgba(30, 123, 255, 0.4)">احنا مين؟</h1>
-<div class="w-24 h-1 mb-6 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 15px rgba(30, 123, 255, 0.6)"></div>
-</div>
-
-<div class="relative z-10 flex-grow px-16 pb-16 flex flex-col justify-between">
-<div class="mb-8">
-<p class="subtitle-font text-[20px] font-medium mb-4" style="color: rgba(255, 255, 255, 0.85)">
-احنا فريق متكامل: في منا الباحث، ومنّا المدقق.
-</p>
-<div class="flex gap-3 flex-wrap">
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(30, 123, 255, 0.15);
-color: #1E7BFF;
-border: 1px solid rgba(30, 123, 255, 0.3)">وثائقيات</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(20, 88, 255, 0.15);
-color: #1458FF;
-border: 1px solid rgba(20, 88, 255, 0.3)">تبسيط العلوم</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(122, 60, 255, 0.15);
-color: #7A3CFF;
-border: 1px solid rgba(122, 60, 255, 0.3)">فلوجز</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(30, 123, 255, 0.15);
-color: #1E7BFF;
-border: 1px solid rgba(30, 123, 255, 0.3)">بودكاست</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(20, 88, 255, 0.15);
-color: #1458FF;
-border: 1px solid rgba(20, 88, 255, 0.3)">سير ذاتية</span>
-</div>
-</div>
-
-<div>
-<h3 class="title-font text-[26px] font-bold text-white mb-6">إزاي بنحل المشكلة؟</h3>
-<div class="grid grid-cols-4 gap-5">
-<div class="step-card rounded-xl p-5 text-center" style="box-shadow: 0 0 30px rgba(30, 123, 255, 0.15)">
-<div class="flex justify-center mb-3">
-<i class="material-icons text-5xl" style="color: #1E7BFF;
-filter: drop-shadow(0 0 12px rgba(30, 123, 255, 0.6))">psychology</i>
-</div>
-<h4 class="title-font text-[20px] font-bold text-white mb-2">عصف ذهني</h4>
-<p class="subtitle-font text-[15px]" style="color: rgba(255, 255, 255, 0.7)">للأفكار</p>
-<div class="w-full h-1 rounded-full mt-3" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="step-card rounded-xl p-5 text-center" style="box-shadow: 0 0 30px rgba(30, 123, 255, 0.15)">
-<div class="flex justify-center mb-3">
-<i class="material-icons text-5xl" style="color: #1458FF;
-filter: drop-shadow(0 0 12px rgba(20, 88, 255, 0.6))">account_tree</i>
-</div>
-<h4 class="title-font text-[20px] font-bold text-white mb-2">بناء هيكل</h4>
-<p class="subtitle-font text-[15px]" style="color: rgba(255, 255, 255, 0.7)">درامي قوي</p>
-<div class="w-full h-1 rounded-full mt-3" style="background: linear-gradient(90deg, #1458FF 0%, transparent 100%)"></div>
-</div>
-
-<div class="step-card rounded-xl p-5 text-center" style="box-shadow: 0 0 30px rgba(30, 123, 255, 0.15)">
-<div class="flex justify-center mb-3">
-<i class="material-icons text-5xl" style="color: #7A3CFF;
-filter: drop-shadow(0 0 12px rgba(122, 60, 255, 0.6))">edit_note</i>
-</div>
-<h4 class="title-font text-[20px] font-bold text-white mb-2">كتابة احترافية</h4>
-<p class="subtitle-font text-[15px]" style="color: rgba(255, 255, 255, 0.7)">محتوى متميز</p>
-<div class="w-full h-1 rounded-full mt-3" style="background: linear-gradient(90deg, #7A3CFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="step-card rounded-xl p-5 text-center" style="box-shadow: 0 0 30px rgba(30, 123, 255, 0.15)">
-<div class="flex justify-center mb-3">
-<i class="material-icons text-5xl" style="color: #1E7BFF;
-filter: drop-shadow(0 0 12px rgba(30, 123, 255, 0.6))">check_circle</i>
-</div>
-<h4 class="title-font text-[20px] font-bold text-white mb-2">سكريبت جاهز</h4>
-<p class="subtitle-font text-[15px]" style="color: rgba(255, 255, 255, 0.7)">للتصوير</p>
-<div class="w-full h-1 rounded-full mt-3" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-</div>
-<p class="subtitle-font text-[18px] font-medium mt-6 text-center" style="color: rgba(255, 255, 255, 0.75)">
-دون ما تحتاج تتعب في الكتابة
-</p>
-</div>
-</div>
-
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-</div>
-</div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Scriptech - Our Services</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+@keyframes iconGlow {
+  0%, 100% { box-shadow: 0 0 10px rgba(30,123,255,0.2); }
+  50% { box-shadow: 0 0 25px rgba(30,123,255,0.4); }
 }
+
+.card-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: white;
 }
-</style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
+.card-desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+/* WHO WE ARE */
+#about {
+  background: linear-gradient(180deg, #030335 0%, #040445 50%, var(--bg) 100%);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+  margin-top: 60px;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.9;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+.expertise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.expertise-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.expertise-item.visible { opacity: 1; transform: translateX(0); }
+.expertise-item:hover {
+  border-color: var(--blue);
+  background: rgba(30,123,255,0.12);
+}
+
+.expertise-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  flex-shrink: 0;
+}
+
+.about-visual {
+  position: relative;
+  height: 400px;
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.about-visual.visible { opacity: 1; transform: translateX(0); }
+
+.about-orb {
+  position: absolute;
+  border-radius: 50%;
+}
+.orb-1 {
+  width: 280px; height: 280px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(122,60,255,0.2) 0%, rgba(30,123,255,0.1) 60%, transparent 70%);
+  animation: rotate 8s linear infinite;
+}
+.orb-2 {
+  width: 160px; height: 160px;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(30,123,255,0.3), transparent 70%);
+  animation: rotate 5s linear infinite reverse;
+}
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(30,123,255,0.3);
+  top: 50%; left: 50%;
+}
+.ring-1 { width: 300px; height: 300px; transform: translate(-50%,-50%); animation: spin 10s linear infinite; }
+.ring-2 { width: 380px; height: 380px; transform: translate(-50%,-50%) rotate(45deg); animation: spin 15s linear infinite reverse; border-style: dashed; }
+
+@keyframes rotate { to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes spin { to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* PROCESS */
+#process { background: var(--bg); }
+
+.process-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-width: 700px;
+  margin: 60px auto 0;
+  position: relative;
+}
+.process-flow::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--blue), var(--purple));
+}
+
+.process-step {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 28px;
+  position: relative;
+  opacity: 0;
+  transform: translateX(30px);
+  transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+}
+.process-step.visible { opacity: 1; transform: translateX(0); }
+.process-step:nth-child(1) { transition-delay: 0s; }
+.process-step:nth-child(2) { transition-delay: 0.1s; }
+.process-step:nth-child(3) { transition-delay: 0.2s; }
+.process-step:nth-child(4) { transition-delay: 0.3s; }
+.process-step:nth-child(5) { transition-delay: 0.4s; }
+.process-step:nth-child(6) { transition-delay: 0.5s; }
+
+.step-num {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(30,123,255,0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.step-content {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 20px 24px;
+  flex: 1;
+  transition: all 0.3s;
+}
+.step-content:hover {
+  border-color: rgba(30,123,255,0.5);
+  background: rgba(30,123,255,0.1);
+  transform: translateX(6px);
+}
+.step-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+.step-desc {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* SERVICES */
+#services { background: linear-gradient(180deg, var(--bg) 0%, #030335 100%); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+
 .service-card {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.08) 0%, rgba(122, 60, 255, 0.08) 100%);
-    border: 1px solid rgba(30, 123, 255, 0.2);
-    transition: all 0.3s ease
-    }
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 40px 32px;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+}
+.service-card.visible { opacity: 1; transform: translateY(0); }
+.service-card:nth-child(1) { transition-delay: 0s; }
+.service-card:nth-child(2) { transition-delay: 0.1s; }
+.service-card:nth-child(3) { transition-delay: 0.2s; }
+.service-card:nth-child(4) { transition-delay: 0.3s; }
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent 70%, rgba(30,123,255,0.1) 80%, transparent 90%);
+  animation: rotateBorder 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.service-card:hover::after { opacity: 1; }
+@keyframes rotateBorder { to { transform: rotate(360deg); } }
+
 .service-card:hover {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.15) 0%, rgba(122, 60, 255, 0.15) 100%);
-    border-color: rgba(30, 123, 255, 0.4);
-    transform: translatey(-5px)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-<div class="ppt-slide flex flex-col" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-5" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&h=720&fit=crop"/>
-</div>
-<div class="absolute top-0 left-0 w-full h-full opacity-15" style="background-image: linear-gradient(rgba(30, 123, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.08) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-40 left-60 w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 right-60 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-
-<div class="relative z-10 px-16 pt-12 pb-6">
-<h1 class="title-font text-[40px] font-black text-white mb-3" style="text-shadow: 0 0 30px rgba(30, 123, 255, 0.4)">خدماتنا</h1>
-<div class="w-24 h-1 mb-6 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 15px rgba(30, 123, 255, 0.6)"></div>
-</div>
-
-<div class="relative z-10 flex-grow px-16 pb-8">
-<div class="grid grid-cols-2 gap-6 min-h-[450px]">
-<div class="service-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-5">
-<i class="material-icons text-6xl ml-4" style="color: #1E7BFF;
-filter: drop-shadow(0 0 15px rgba(30, 123, 255, 0.6))">play_circle</i>
-<h3 class="title-font text-[26px] font-bold text-white">سكريبتات يوتيوب طويلة</h3>
-</div>
-<div class="flex gap-3 flex-wrap">
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(30, 123, 255, 0.15);
-color: #1E7BFF;
-border: 1px solid rgba(30, 123, 255, 0.3)">وثائقية</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(20, 88, 255, 0.15);
-color: #1458FF;
-border: 1px solid rgba(20, 88, 255, 0.3)">قصصية</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(122, 60, 255, 0.15);
-color: #7A3CFF;
-border: 1px solid rgba(122, 60, 255, 0.3)">تعليمية</span>
-</div>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="service-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-5">
-<i class="material-icons text-6xl ml-4" style="color: #1458FF;
-filter: drop-shadow(0 0 15px rgba(20, 88, 255, 0.6))">video_library</i>
-<h3 class="title-font text-[26px] font-bold text-white">فيديوهات قصيرة</h3>
-</div>
-<div class="flex gap-3 flex-wrap">
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(30, 123, 255, 0.15);
-color: #1E7BFF;
-border: 1px solid rgba(30, 123, 255, 0.3)">Shorts</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(20, 88, 255, 0.15);
-color: #1458FF;
-border: 1px solid rgba(20, 88, 255, 0.3)">Reels</span>
-<span class="px-4 py-2 rounded-full text-[16px] font-medium" style="background: rgba(122, 60, 255, 0.15);
-color: #7A3CFF;
-border: 1px solid rgba(122, 60, 255, 0.3)">TikTok</span>
-</div>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #1458FF 0%, transparent 100%)"></div>
-</div>
-
-<div class="service-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-5">
-<i class="material-icons text-6xl ml-4" style="color: #7A3CFF;
-filter: drop-shadow(0 0 15px rgba(122, 60, 255, 0.6))">campaign</i>
-<h3 class="title-font text-[26px] font-bold text-white">هيكلة الإعلانات والرعايات</h3>
-</div>
-<p class="subtitle-font text-[18px] font-medium" style="color: rgba(255, 255, 255, 0.75)">
-داخل الحلقات
-</p>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #7A3CFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="service-card rounded-2xl p-8 flex flex-col justify-between" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div>
-<div class="flex items-center mb-5">
-<i class="material-icons text-6xl ml-4" style="color: #1E7BFF;
-filter: drop-shadow(0 0 15px rgba(30, 123, 255, 0.6))">mic</i>
-<h3 class="title-font text-[26px] font-bold text-white">حلقات بودكاست كاملة</h3>
-</div>
-<p class="subtitle-font text-[18px] font-medium" style="color: rgba(255, 255, 255, 0.75)">
-من الفكرة للتنفيذ
-</p>
-</div>
-<div class="w-full h-1 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-</div>
-</div>
-
-<div class="relative z-10 px-16 pb-10">
-<div class="text-center p-5 rounded-xl" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.1) 0%, rgba(122, 60, 255, 0.1) 100%);
-border: 1px solid rgba(30, 123, 255, 0.2)">
-<p class="title-font text-[22px] font-bold text-white">كل خدمة بنصممها عشان تزيد المتابعين وتحافظ عليهم</p>
-</div>
-</div>
-
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-</div>
-</div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Scriptech - Our Secret Formula</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+  border-color: rgba(30,123,255,0.4);
+  transform: translateY(-12px);
+  box-shadow: 0 30px 80px rgba(30,123,255,0.15);
 }
+
+.service-icon {
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  display: block;
 }
-</style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
-.formula-card {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.08) 0%, rgba(122, 60, 255, 0.08) 100%);
-    border: 1px solid rgba(30, 123, 255, 0.2);
-    transition: all 0.3s ease
-    }
-.formula-card:hover {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.15) 0%, rgba(122, 60, 255, 0.15) 100%);
-    border-color: rgba(30, 123, 255, 0.4);
-    transform: translatey(-5px)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-<div class="ppt-slide flex flex-col" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-5" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&h=720&fit=crop"/>
-</div>
-<div class="absolute top-0 left-0 w-full h-full opacity-15" style="background-image: linear-gradient(rgba(30, 123, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.08) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-40 right-60 w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 left-60 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-
-<div class="relative z-10 px-16 pt-12 pb-6">
-<h1 class="title-font text-[40px] font-black text-white mb-3" style="text-shadow: 0 0 30px rgba(30, 123, 255, 0.4)">سر الخلطة</h1>
-<div class="w-24 h-1 mb-6 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 15px rgba(30, 123, 255, 0.6)"></div>
-</div>
-
-<div class="relative z-10 flex-grow px-16 pb-8 flex items-center">
-<div class="grid grid-cols-3 gap-6 w-full">
-<div class="formula-card rounded-2xl p-6" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex items-center justify-center mb-4">
-<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.2) 0%, rgba(20, 88, 255, 0.2) 100%)">
-<span class="title-font text-3xl font-black" style="color: #1E7BFF">1</span>
-</div>
-</div>
-<h3 class="title-font text-[22px] font-bold text-white text-center mb-3">بحث وتحليل شامل</h3>
-<div class="w-full h-1 rounded-full mt-4" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="formula-card rounded-2xl p-6" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex items-center justify-center mb-4">
-<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(20, 88, 255, 0.2) 0%, rgba(122, 60, 255, 0.2) 100%)">
-<span class="title-font text-3xl font-black" style="color: #1458FF">2</span>
-</div>
-</div>
-<h3 class="title-font text-[22px] font-bold text-white text-center mb-3">بناء هيكل درامي قوي</h3>
-<div class="w-full h-1 rounded-full mt-4" style="background: linear-gradient(90deg, #1458FF 0%, transparent 100%)"></div>
-</div>
-
-<div class="formula-card rounded-2xl p-6" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex items-center justify-center mb-4">
-<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(122, 60, 255, 0.2) 0%, rgba(30, 123, 255, 0.2) 100%)">
-<span class="title-font text-3xl font-black" style="color: #7A3CFF">3</span>
-</div>
-</div>
-<h3 class="title-font text-[22px] font-bold text-white text-center mb-3">كتابة احترافية</h3>
-<div class="w-full h-1 rounded-full mt-4" style="background: linear-gradient(90deg, #7A3CFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="formula-card rounded-2xl p-6" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex items-center justify-center mb-4">
-<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.2) 0%, rgba(20, 88, 255, 0.2) 100%)">
-<span class="title-font text-3xl font-black" style="color: #1E7BFF">4</span>
-</div>
-</div>
-<h3 class="title-font text-[22px] font-bold text-white text-center mb-3">تحسين الاحتفاظ بالمشاهد</h3>
-<div class="w-full h-1 rounded-full mt-4" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="formula-card rounded-2xl p-6" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex items-center justify-center mb-4">
-<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(20, 88, 255, 0.2) 0%, rgba(122, 60, 255, 0.2) 100%)">
-<span class="title-font text-3xl font-black" style="color: #1458FF">5</span>
-</div>
-</div>
-<h3 class="title-font text-[22px] font-bold text-white text-center mb-3">مطابقة النبرة لصوت العميل</h3>
-<div class="w-full h-1 rounded-full mt-4" style="background: linear-gradient(90deg, #1458FF 0%, transparent 100%)"></div>
-</div>
-
-<div class="formula-card rounded-2xl p-6" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex items-center justify-center mb-4">
-<div class="w-16 h-16 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(122, 60, 255, 0.2) 0%, rgba(30, 123, 255, 0.2) 100%)">
-<span class="title-font text-3xl font-black" style="color: #7A3CFF">6</span>
-</div>
-</div>
-<h3 class="title-font text-[22px] font-bold text-white text-center mb-3">مراجعة نهائية قبل التسليم</h3>
-<div class="w-full h-1 rounded-full mt-4" style="background: linear-gradient(90deg, #7A3CFF 0%, transparent 100%)"></div>
-</div>
-</div>
-</div>
-
-<div class="relative z-10 px-16 pb-10">
-<div class="text-center p-5 rounded-xl" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.1) 0%, rgba(122, 60, 255, 0.1) 100%);
-border: 1px solid rgba(30, 123, 255, 0.2)">
-<p class="title-font text-[24px] font-bold text-white">دي الخلطة اللي بتخلي المحتوى ينجح</p>
-</div>
-</div>
-
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-</div>
-</div>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Scriptech - Collaboration Plans</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&amp;family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+.service-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  color: white;
 }
+.service-desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.7;
+  font-weight: 500;
 }
-</style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
+.service-badge {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: rgba(30,123,255,0.15);
+  border: 1px solid rgba(30,123,255,0.3);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+
+/* QUALITY */
+#quality { background: #030335; }
+
+.quality-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 60px;
+}
+
+.quality-item {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 28px;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: all 0.7s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+.quality-item.visible { opacity: 1; transform: scale(1); }
+.quality-item:nth-child(n) { transition-delay: calc(var(--i, 0) * 0.08s); }
+
+.quality-num {
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.quality-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: white;
+  margin-bottom: 8px;
+}
+.quality-desc {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+/* PLANS */
+#plans { background: linear-gradient(180deg, #030335 0%, var(--bg) 100%); }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 60px;
+}
+
 .plan-card {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.08) 0%, rgba(122, 60, 255, 0.08) 100%);
-    border: 1px solid rgba(30, 123, 255, 0.2);
-    transition: all 0.3s ease
-    }
-.plan-card:hover {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.15) 0%, rgba(122, 60, 255, 0.15) 100%);
-    border-color: rgba(30, 123, 255, 0.4);
-    transform: translatey(-10px)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
-<body>
-<div class="ppt-slide flex flex-col" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-5" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&amp;h=720&amp;fit=crop">
-</div>
-<div class="absolute top-0 left-0 w-full h-full opacity-15" style="background-image: linear-gradient(rgba(30, 123, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.08) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-40 left-60 w-72 h-72 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 right-60 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.2) 0%, transparent 70%);
-filter: blur(80px)"></div>
-
-<div class="relative z-10 px-16 pt-12 pb-6">
-<h1 class="title-font text-[40px] font-black text-white mb-3" style="text-shadow: 0 0 30px rgba(30, 123, 255, 0.4)">خطة التعاون</h1>
-<div class="w-24 h-1 mb-6 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 15px rgba(30, 123, 255, 0.6)"></div>
-<p class="subtitle-font text-[20px] font-medium mb-8" style="color: rgba(255, 255, 255, 0.85)">
-خطة تعاوننا مرنة. الباقات بتختلف من شخص للتاني حسب احتياجه.
-</p>
-</div>
-
-<div class="relative z-10 flex-grow px-16 pb-8 flex items-center">
-<div class="grid grid-cols-3 gap-8 w-full">
-<div class="plan-card rounded-2xl p-8 flex flex-col" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex justify-center mb-6">
-<div class="w-20 h-20 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.3) 0%, rgba(20, 88, 255, 0.3) 100%)">
-<i class="material-icons text-5xl" style="color: #1E7BFF">description</i>
-</div>
-</div>
-<h3 class="title-font text-[28px] font-bold text-white text-center mb-6">سكريبت واحد</h3>
-<div class="flex-grow flex flex-col justify-center">
-<p class="subtitle-font text-[18px] font-medium text-center leading-relaxed" style="color: rgba(255, 255, 255, 0.75)">
-محتوى فردي مخصص حسب احتياجك
-</p>
-</div>
-<div class="w-full h-1 rounded-full mt-6" style="background: linear-gradient(90deg, #1E7BFF 0%, transparent 100%)"></div>
-</div>
-
-<div class="plan-card rounded-2xl p-8 flex flex-col" style="box-shadow: 0 0 50px rgba(30, 123, 255, 0.2), 0 0 100px rgba(122, 60, 255, 0.15);
-border-width: 2px">
-<div class="flex justify-center mb-6">
-<div class="w-20 h-20 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(20, 88, 255, 0.3) 0%, rgba(122, 60, 255, 0.3) 100%)">
-<i class="material-icons text-5xl" style="color: #1458FF">video_library</i>
-</div>
-</div>
-<h3 class="title-font text-[28px] font-bold text-white text-center mb-6">سلسلة حلقات</h3>
-<div class="flex-grow flex flex-col justify-center">
-<p class="subtitle-font text-[18px] font-medium text-center leading-relaxed" style="color: rgba(255, 255, 255, 0.75)">
-محتوى مستمر يبني جمهورك
-</p>
-</div>
-<div class="w-full h-1 rounded-full mt-6" style="background: linear-gradient(90deg, #1458FF 0%, transparent 100%)"></div>
-<div class="absolute -top-4 left-1/2 transform -translate-x-1/2 px-6 py-2 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 20px rgba(30, 123, 255, 0.5)">
-<span class="title-font text-[14px] font-bold text-white">الأكثر طلباً</span>
-</div>
-</div>
-
-<div class="plan-card rounded-2xl p-8 flex flex-col" style="box-shadow: 0 0 40px rgba(30, 123, 255, 0.15), 0 0 80px rgba(122, 60, 255, 0.1)">
-<div class="flex justify-center mb-6">
-<div class="w-20 h-20 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(122, 60, 255, 0.3) 0%, rgba(30, 123, 255, 0.3) 100%)">
-<i class="material-icons text-5xl" style="color: #7A3CFF">autorenew</i>
-</div>
-</div>
-<h3 class="title-font text-[28px] font-bold text-white text-center mb-6">اشتراك شهري</h3>
-<div class="flex-grow flex flex-col justify-center">
-<p class="subtitle-font text-[18px] font-medium text-center leading-relaxed" style="color: rgba(255, 255, 255, 0.75)">
-شراكة طويلة الأمد لمحتوى دائم
-</p>
-</div>
-<div class="w-full h-1 rounded-full mt-6" style="background: linear-gradient(90deg, #7A3CFF 0%, transparent 100%)"></div>
-</div>
-</div>
-</div>
-
-<div class="relative z-10 px-16 pb-10">
-<div class="text-center p-5 rounded-xl" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.1) 0%, rgba(122, 60, 255, 0.1) 100%);
-border: 1px solid rgba(30, 123, 255, 0.2)">
-<p class="title-font text-[24px] font-bold text-white">وهنتواصل معاك لتصميم الباقة المناسبة</p>
-</div>
-</div>
-
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-</div>
-</div>
-
-</body></html>
-<!DOCTYPE html>
-<html lang="ar" dir="rtl"><head>
-<meta charset="utf-8">
-<meta content="width=device-width, initial-scale=1.0" name="viewport">
-<title>Scriptech - Contact &amp; CTA</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&amp;family=Poppins:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-<style type="text/tailwindcss">
-@layer utilities {
-.ppt-slide {
-@apply relative w-[1280px] min-h-[720px] mx-auto box-border
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  padding: 48px 36px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+  overflow: hidden;
 }
+.plan-card.visible { opacity: 1; transform: translateY(0); }
+.plan-card:nth-child(1) { transition-delay: 0s; }
+.plan-card:nth-child(2) { transition-delay: 0.15s; }
+.plan-card:nth-child(3) { transition-delay: 0.3s; }
+
+.plan-card.featured {
+  background: linear-gradient(135deg, rgba(30,123,255,0.15), rgba(122,60,255,0.1));
+  border-color: rgba(30,123,255,0.5);
+  box-shadow: 0 0 60px rgba(30,123,255,0.15);
+}
+.plan-card.featured::before {
+  content: 'الأكثر طلباً';
+  position: absolute;
+  top: 20px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  padding: 6px 20px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(30,123,255,0.5);
+  box-shadow: 0 20px 60px rgba(30,123,255,0.2);
+}
+
+.plan-icon {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  display: block;
+}
+.plan-name {
+  font-size: 1.5rem;
+  font-weight: 900;
+  margin-bottom: 12px;
+}
+.plan-desc {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.55);
+  line-height: 1.7;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+.plan-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+.plan-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.75);
+}
+.plan-features li::before {
+  content: '✓';
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: rgba(30,123,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  color: var(--blue);
+  flex-shrink: 0;
+}
+
+.plan-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 100px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  border: 1.5px solid rgba(30,123,255,0.4);
+  background: transparent;
+  color: white;
+  transition: all 0.3s;
+  font-family: 'Cairo', sans-serif;
+}
+.plan-btn:hover, .featured .plan-btn {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  border-color: transparent;
+  box-shadow: 0 4px 20px rgba(30,123,255,0.4);
+}
+
+/* CTA SECTION */
+#cta {
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+#cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(30,123,255,0.08) 0%, transparent 70%);
+}
+.cta-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 140px 60px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.cta-headline {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.3;
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s cubic-bezier(0.16,1,0.3,1);
+}
+.cta-headline.visible { opacity: 1; transform: translateY(0); }
+.cta-headline span {
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 48px;
+  align-items: center;
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.9s 0.2s cubic-bezier(0.16,1,0.3,1);
+}
+.contact-grid.visible { opacity: 1; transform: translateY(0); }
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  text-align: right;
+  transition: all 0.3s;
+}
+.contact-item:hover {
+  border-color: var(--blue);
+  background: rgba(30,123,255,0.1);
+  transform: translateX(-4px);
+}
+.contact-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.contact-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.contact-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: white;
+}
+
+.qr-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.qr-code {
+  width: 160px; height: 160px;
+  border-radius: 16px;
+  padding: 10px;
+  background: white;
+  box-shadow: 0 0 40px rgba(30,123,255,0.3);
+}
+.qr-label {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.4);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* FOOTER */
+footer {
+  background: #010118;
+  border-top: 1px solid rgba(30,123,255,0.1);
+  padding: 60px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.footer-logo img {
+  height: 36px;
+  filter: drop-shadow(0 0 10px rgba(30,123,255,0.4));
+}
+.footer-logo-text {
+  font-size: 1.3rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.footer-links {
+  display: flex;
+  gap: 24px;
+}
+.footer-links a {
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--blue); }
+.footer-copy {
+  color: rgba(255,255,255,0.3);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+/* PARTICLES */
+.particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 50%;
+  animation: particleFloat linear infinite;
+}
+@keyframes particleFloat {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-100px) rotate(720deg); opacity: 0; }
+}
+
+/* SCROLL INDICATOR */
+.scroll-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.6;
+  animation: bounce 2s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+.scroll-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+.scroll-line {
+  width: 1.5px;
+  height: 40px;
+  background: linear-gradient(180deg, var(--blue), transparent);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 16px 24px; }
+  .nav-links { display: none; }
+  .section-inner { padding: 80px 24px; }
+  .about-grid, .plans-grid { grid-template-columns: 1fr; }
+  .quality-grid { grid-template-columns: repeat(2, 1fr); }
+  .contact-grid { grid-template-columns: 1fr; }
+  footer { padding: 40px 24px; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 600px) {
+  .quality-grid { grid-template-columns: 1fr; }
+  .hero-btns { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; text-align: center; padding: 16px 36px; }
 }
 </style>
-<style>body {
-    font-family: "Cairo", sans-serif;
-    background: #02022D;
-    margin: 0;
-    padding: 0
-    }
-.title-font {
-    font-family: "Cairo", sans-serif
-    }
-.subtitle-font {
-    font-family: "Cairo", sans-serif
-    }
-.glow-box {
-    background: linear-gradient(135deg, rgba(30, 123, 255, 0.12) 0%, rgba(122, 60, 255, 0.12) 100%);
-    border: 1px solid rgba(30, 123, 255, 0.3);
-    box-shadow: 0 0 50px rgba(30, 123, 255, 0.2), 0 0 100px rgba(122, 60, 255, 0.15)
-    }
-.qr-container {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.98) 100%);
-    box-shadow: 0 0 60px rgba(30, 123, 255, 0.3), 0 0 120px rgba(122, 60, 255, 0.2)
-    }</style>
-<style>.material-icons {
-    width: 1em
-    }</style><style>.material-icons {
-    direction: rtl
-    }</style></head>
+</head>
 <body>
-<div class="ppt-slide flex flex-col h-[720px]" style="background: #02022D">
-<div class="absolute top-0 left-0 w-full h-full opacity-5" style="flex-shrink: 0">
-<img alt="Tech Grid Pattern" class="w-full h-full object-cover" src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1280&amp;h=720&amp;fit=crop">
-</div>
-<div class="absolute top-0 left-0 w-full h-full opacity-15" style="background-image: linear-gradient(rgba(30, 123, 255, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(30, 123, 255, 0.08) 1px, transparent 1px);
-background-size: 40px 40px"></div>
-<div class="absolute top-20 right-40 w-80 h-80 rounded-full" style="background: radial-gradient(circle, rgba(30, 123, 255, 0.25) 0%, transparent 70%);
-filter: blur(80px)"></div>
-<div class="absolute bottom-20 left-40 w-96 h-96 rounded-full" style="background: radial-gradient(circle, rgba(122, 60, 255, 0.25) 0%, transparent 70%);
-filter: blur(80px)"></div>
 
-<div class="relative z-10 px-16 pt-12 pb-6">
-<h1 class="title-font text-[40px] font-black text-white mb-3" style="text-shadow: 0 0 30px rgba(30, 123, 255, 0.4)">جاهز تبدأ؟</h1>
-<div class="w-24 h-1 mb-6 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 15px rgba(30, 123, 255, 0.6)"></div>
+<div id="cursor"></div>
+<div id="cursor-glow"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- LOADER -->
+<div id="loader">
+  <img src="data:image/jpeg;base64,LOGO_PLACEHOLDER" class="loader-logo" alt="Scriptech">
+  <div class="loader-text">Scriptech</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
 </div>
 
-<div class="relative z-10 flex-grow px-16 flex gap-8">
-<div class="w-3/5 flex flex-col justify-center gap-6">
-<div class="glow-box rounded-2xl p-8">
-<p class="subtitle-font text-[22px] font-medium text-white leading-relaxed mb-6">
-في الآخر: إنت جاهز تركز في إبداعك وتسيّب الكتابة علينا؟
-</p>
-<p class="subtitle-font text-[22px] font-medium text-white leading-relaxed">
-امسح الباركود أو تواصل معانا دلوقتي.
-</p>
-</div>
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <img src="data:image/jpeg;base64,LOGO_PLACEHOLDER" alt="Scriptech">
+    <span class="nav-logo-text">Scriptech</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#services">خدماتنا</a></li>
+    <li><a href="#process">العملية</a></li>
+    <li><a href="#plans">خطط التعاون</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">تواصل معنا</a>
+</nav>
 
-<div class="grid grid-cols-2 gap-6">
-<div class="glow-box rounded-xl p-6 flex items-center gap-4">
-<div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(30, 123, 255, 0.2) 0%, rgba(20, 88, 255, 0.2) 100%)">
-<i class="material-icons text-3xl" style="color: #1E7BFF">phone</i>
-</div>
-<div>
-<p class="subtitle-font text-[16px] font-medium mb-1" style="color: rgba(255, 255, 255, 0.7)">اتصل بنا</p>
-<p class="title-font text-[20px] font-bold text-white" dir="ltr">+20 112 661 7098</p>
-</div>
-</div>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <img src="data:image/jpeg;base64,LOGO_PLACEHOLDER" class="hero-logo" id="heroLogo" alt="Scriptech">
+  <h1 class="hero-headline" id="heroTitle">
+    <span class="line-1">احنا نكتب،</span>
+    <span class="line-2">إنت تبتكر،</span>
+    <span class="line-3">والجمهور يُشاهد</span>
+  </h1>
+  <p class="hero-sub" id="heroSub">نحوّل الأفكار إلى محتوى يشاهده الملايين</p>
+  <div class="hero-btns" id="heroBtns">
+    <a href="#cta" class="btn-primary">ابدأ التعاون</a>
+    <a href="#services" class="btn-secondary">اكتشف خدماتنا</a>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-dot"></div>
+    <div class="scroll-line"></div>
+  </div>
+</section>
 
-<div class="glow-box rounded-xl p-6 flex items-center gap-4">
-<div class="w-14 h-14 rounded-full flex items-center justify-center" style="background: linear-gradient(135deg, rgba(122, 60, 255, 0.2) 0%, rgba(30, 123, 255, 0.2) 100%)">
-<i class="material-icons text-3xl" style="color: #7A3CFF">email</i>
-</div>
-<div>
-<p class="subtitle-font text-[16px] font-medium mb-1" style="color: rgba(255, 255, 255, 0.7)">راسلنا</p>
-<p class="title-font text-[20px] font-bold text-white" dir="ltr">scripttech9@gmail.com</p>
-</div>
-</div>
-</div>
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner">
+    <p class="section-label">التحديات</p>
+    <h2 class="section-title">المشكلة <span>التي نحلّها</span></h2>
+    <div class="divider"></div>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <div class="card-icon">🧠</div>
+        <div class="card-title">الإرهاق الإبداعي</div>
+        <div class="card-desc">صعوبة الحفاظ على تدفق الأفكار وإنتاج محتوى ذو جودة عالية باستمرار</div>
+      </div>
+      <div class="problem-card">
+        <div class="card-icon">📉</div>
+        <div class="card-title">انخفاض الاحتفاظ بالمشاهد</div>
+        <div class="card-desc">فقدان المشاهدين في المنتصف بسبب بنية السكريبت غير المحكمة</div>
+      </div>
+      <div class="problem-card">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">صعوبة الحفاظ على الجودة</div>
+        <div class="card-desc">الحفاظ على مستوى احترافي ثابت مع الضغط المتزايد للإنتاج</div>
+      </div>
+      <div class="problem-card">
+        <div class="card-icon">⏰</div>
+        <div class="card-title">ضيق الوقت</div>
+        <div class="card-desc">الوقت المهدر في البحث والكتابة على حساب الإنتاج والإبداع</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="glow-box rounded-xl p-6 text-center">
-<p class="title-font text-[24px] font-bold text-white">
-احنا هنكتب، <span style="color: #1E7BFF">إنت هتتألق،</span> والجمهور هيشاهد
-</p>
-</div>
-</div>
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">هويتنا</p>
+    <h2 class="section-title">احنا <span>مين؟</span></h2>
+    <div class="divider"></div>
+    <div class="about-grid">
+      <div>
+        <div class="about-text">
+          <p>فريق من الباحثين والكتّاب والمدققين المتخصصين في صناعة المحتوى الرقمي العربي. نجمع بين الدقة العلمية والأسلوب الشيّق لنصنع سكريبتات تُحبس الأنفاس.</p>
+        </div>
+        <div class="expertise-list">
+          <div class="expertise-item">
+            <span class="expertise-dot"></span>
+            الوثائقيات والمحتوى العلمي
+          </div>
+          <div class="expertise-item">
+            <span class="expertise-dot"></span>
+            تبسيط العلوم والمعرفة
+          </div>
+          <div class="expertise-item">
+            <span class="expertise-dot"></span>
+            فلوجز وسير ذاتية ملهِمة
+          </div>
+          <div class="expertise-item">
+            <span class="expertise-dot"></span>
+            حلقات بودكاست احترافية
+          </div>
+          <div class="expertise-item">
+            <span class="expertise-dot"></span>
+            محتوى قصير وشورتس
+          </div>
+        </div>
+      </div>
+      <div class="about-visual" id="aboutVisual">
+        <div class="orb-1 about-orb"></div>
+        <div class="orb-2 about-orb"></div>
+        <div class="orb-ring ring-1"></div>
+        <div class="orb-ring ring-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="w-2/5 flex flex-col items-center justify-center">
-<div class="qr-container rounded-2xl p-6">
-<img alt="Scriptech QR Code" class="w-64 h-64 object-contain rounded-lg" src="https://z-cdn-media.chatglm.cn/files/081b8828-b0c8-440b-a1c0-df32bb2ae9c9.png?auth_key=1880577316-2b0ce14a40774163a8a072434ccc25d9-0-f1ece0e8e0dce86253cf9f9e10f21c18">
-</div>
-<p class="subtitle-font text-[18px] font-medium text-white mt-4 text-center">instagram</p>
-</div>
-</div>
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <p class="section-label">المنهجية</p>
+    <h2 class="section-title">كيف نحوّل الفكرة إلى <span>سكريبت جاهز؟</span></h2>
+    <div class="divider"></div>
+    <div class="process-flow">
+      <div class="process-step">
+        <div class="step-num">١</div>
+        <div class="step-content">
+          <div class="step-name">🎯 الفكرة</div>
+          <div class="step-desc">نستلم فكرتك ونحللها بعمق لفهم رؤيتك</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">٢</div>
+        <div class="step-content">
+          <div class="step-name">🔍 البحث</div>
+          <div class="step-desc">بحث معمّق من مصادر موثوقة ومتنوعة</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">٣</div>
+        <div class="step-content">
+          <div class="step-name">🏗️ الهيكلة</div>
+          <div class="step-desc">بناء هيكل محكم يضمن تدفق المشاهد حتى النهاية</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">٤</div>
+        <div class="step-content">
+          <div class="step-name">✍️ الكتابة</div>
+          <div class="step-desc">كتابة السكريبت بأسلوب جذاب ومتوافق مع صوتك</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">٥</div>
+        <div class="step-content">
+          <div class="step-name">⚙️ التحسين</div>
+          <div class="step-desc">تحسين الاحتفاظ بالمشاهد وتقوية نقاط التشويق</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num">٦</div>
+        <div class="step-content">
+          <div class="step-name">📄 السكريبت النهائي</div>
+          <div class="step-desc">تسليم سكريبت جاهز للتسجيل بجودة عالمية</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="relative z-10 px-16 pb-8 flex items-center justify-between">
-<div class="flex items-center gap-4">
-<img alt="Scriptech Logo" class="h-16 object-contain" src="https://z-cdn-media.chatglm.cn/files/a5e5b08e-695e-450d-8563-fc11ecf20a91.jpg?auth_key=1880577316-a9b6eded2e264f0a9181c8bf09ad7ef6-0-fc6c5d50d3e988cb7f5aaf8c6f3fe05a" style="filter: drop-shadow(0 0 20px rgba(30, 123, 255, 0.5))">
-<div class="w-20 h-1 rounded-full" style="background: linear-gradient(90deg, #1E7BFF 0%, #7A3CFF 100%);
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.5)"></div>
-</div>
-<p class="subtitle-font text-[18px] font-medium text-white text-center" style="color: rgba(255, 255, 255, 0.8)">
-متنساش تشترك في النشرة البريدية عشان توصلك كل عروضنا
-</p>
-</div>
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-label">ما نقدمه</p>
+    <h2 class="section-title"><span>خدماتنا</span></h2>
+    <div class="divider"></div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">🎬</span>
+        <div class="service-title">سكريبتات يوتيوب طويلة</div>
+        <div class="service-desc">محتوى وثائقي وتعليمي ومعرفي بأسلوب يُبقي المشاهد مشدوداً</div>
+        <span class="service-badge">يوتيوب</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📱</span>
+        <div class="service-title">فيديوهات قصيرة</div>
+        <div class="service-desc">Shorts وReels وTikTok مصممة للانتشار السريع والتفاعل العالي</div>
+        <span class="service-badge">شورتس · ريلز · تيك توك</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">💼</span>
+        <div class="service-title">هيكلة الإعلانات والرعايات</div>
+        <div class="service-desc">نصوص إعلانية مدمجة بسلاسة في المحتوى دون الإخلال بتجربة المشاهد</div>
+        <span class="service-badge">برانديد كونتنت</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🎙️</span>
+        <div class="service-title">كتابة حلقات بودكاست</div>
+        <div class="service-desc">حلقات بودكاست مُهيكلة بأسئلة ذكية ومحاور جذابة تحافظ على المستمع</div>
+        <span class="service-badge">بودكاست</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div class="absolute bottom-8 left-0 right-0 flex justify-center items-center gap-3 z-10">
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: rgba(255, 255, 255, 0.3)"></div>
-<div class="w-2 h-2 rounded-full" style="background: #1E7BFF;
-box-shadow: 0 0 10px rgba(30, 123, 255, 0.8)"></div>
-</div>
-</div>
+<!-- QUALITY -->
+<section id="quality">
+  <div class="section-inner">
+    <p class="section-label">الخلطة السرية</p>
+    <h2 class="section-title">سر <span>الخلطة</span></h2>
+    <div class="divider"></div>
+    <div class="quality-grid">
+      <div class="quality-item" style="--i:0">
+        <div class="quality-num">٠١</div>
+        <div class="quality-name">بحث وتحليل</div>
+        <div class="quality-desc">نغوص في المصادر الأولية لنضمن دقة كل معلومة</div>
+      </div>
+      <div class="quality-item" style="--i:1">
+        <div class="quality-num">٠٢</div>
+        <div class="quality-name">بناء الهيكل</div>
+        <div class="quality-desc">هيكل درامي محكم يضمن تدفق القصة بشكل سلس</div>
+      </div>
+      <div class="quality-item" style="--i:2">
+        <div class="quality-num">٠٣</div>
+        <div class="quality-name">كتابة احترافية</div>
+        <div class="quality-desc">أسلوب يجمع بين العمق المعرفي والجاذبية الإنسانية</div>
+      </div>
+      <div class="quality-item" style="--i:3">
+        <div class="quality-num">٠٤</div>
+        <div class="quality-name">تحسين الاحتفاظ</div>
+        <div class="quality-desc">نقاط تشويق مدروسة تُبقي المشاهد حتى آخر لحظة</div>
+      </div>
+      <div class="quality-item" style="--i:4">
+        <div class="quality-num">٠٥</div>
+        <div class="quality-name">مطابقة النبرة</div>
+        <div class="quality-desc">نكتب بصوتك وشخصيتك حتى تبدو كأنك كتبته بنفسك</div>
+      </div>
+      <div class="quality-item" style="--i:5">
+        <div class="quality-num">٠٦</div>
+        <div class="quality-name">مراجعة نهائية</div>
+        <div class="quality-desc">مراجعة شاملة تضمن جاهزية السكريبت للتسجيل الفوري</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-</body></html>
+<!-- PLANS -->
+<section id="plans">
+  <div class="section-inner">
+    <p class="section-label">التعاون</p>
+    <h2 class="section-title">خطة <span>التعاون</span></h2>
+    <div class="divider"></div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <span class="plan-icon">📝</span>
+        <div class="plan-name">سكريبت واحد</div>
+        <div class="plan-desc">مثالي لتجربة جودة عملنا على حلقة واحدة</div>
+        <ul class="plan-features">
+          <li>سكريبت كامل واحد</li>
+          <li>بحث معمّق</li>
+          <li>هيكلة احترافية</li>
+          <li>مراجعة واحدة</li>
+        </ul>
+        <button class="plan-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">ابدأ الآن</button>
+      </div>
+      <div class="plan-card featured">
+        <span class="plan-icon">🎯</span>
+        <div class="plan-name">سلسلة حلقات</div>
+        <div class="plan-desc">للقنوات الجادة التي تريد محتوى متسقاً وعالي الجودة</div>
+        <ul class="plan-features">
+          <li>عدة سكريبتات متسلسلة</li>
+          <li>خط بياني موحد</li>
+          <li>استراتيجية محتوى</li>
+          <li>مراجعات متعددة</li>
+        </ul>
+        <button class="plan-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">ابدأ الآن</button>
+      </div>
+      <div class="plan-card">
+        <span class="plan-icon">♾️</span>
+        <div class="plan-name">اشتراك شهري</div>
+        <div class="plan-desc">شراكة استراتيجية كاملة لقناتك على المدى البعيد</div>
+        <ul class="plan-features">
+          <li>عدد غير محدود</li>
+          <li>أولوية في التسليم</li>
+          <li>مدير حساب مخصص</li>
+          <li>دعم مستمر</li>
+        </ul>
+        <button class="plan-btn" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">ابدأ الآن</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <h2 class="cta-headline" id="ctaTitle">
+      جاهز تركز على الإبداع<br>
+      وتترك <span>الكتابة علينا؟</span>
+    </h2>
+    <div class="contact-grid" id="contactGrid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">هاتف</div>
+            <div class="contact-value" dir="ltr">+20 112 661 7098</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉️</span>
+          <div>
+            <div class="contact-label">بريد إلكتروني</div>
+            <div class="contact-value">scripttech9@gmail.com</div>
+          </div>
+        </div>
+      </div>
+      <div class="qr-container">
+        <img src="data:image/png;base64,QR_PLACEHOLDER" class="qr-code" alt="QR Code">
+        <span class="qr-label">امسح للتواصل</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <img src="data:image/jpeg;base64,LOGO_PLACEHOLDER" style="width:140px;filter:drop-shadow(0 0 30px rgba(30,123,255,0.5));border-radius:20px;" alt="Scriptech">
+      </div>
+    </div>
+    <a href="mailto:scripttech9@gmail.com" class="btn-primary" style="font-size:1.1rem;padding:20px 60px;">تواصل معنا الآن</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="data:image/jpeg;base64,LOGO_PLACEHOLDER" alt="Scriptech">
+      <span class="footer-logo-text">Scriptech</span>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:scripttech9@gmail.com">scripttech9@gmail.com</a>
+      <a href="tel:+201126617098" dir="ltr">+20 112 661 7098</a>
+    </div>
+    <div class="footer-copy">© 2025 Scriptech. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<script>
+// ── CURSOR ──
+const cursor = document.getElementById('cursor');
+const cursorGlow = document.getElementById('cursor-glow');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX - 6 + 'px';
+  cursor.style.top = e.clientY - 6 + 'px';
+  cursorGlow.style.left = e.clientX + 'px';
+  cursorGlow.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+  el.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+});
+
+// ── CANVAS BACKGROUND ──
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize();
+window.addEventListener('resize', resize);
+
+// Grid
+function drawGrid() {
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle = 'rgba(30,123,255,0.04)';
+  ctx.lineWidth = 1;
+  const size = 60;
+  for(let x=0;x<W;x+=size){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(let y=0;y<H;y+=size){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+}
+
+// Stars
+const stars = Array.from({length:120}, () => ({
+  x: Math.random()*2000, y: Math.random()*1500,
+  r: Math.random()*1.5, a: Math.random(),
+  speed: 0.002+Math.random()*0.003
+}));
+
+let t = 0;
+function animate() {
+  ctx.clearRect(0,0,W,H);
+  drawGrid();
+  t += 0.01;
+  stars.forEach(s => {
+    s.a = 0.3 + 0.5 * Math.abs(Math.sin(t * s.speed * 100));
+    ctx.beginPath();
+    ctx.arc(s.x % W, s.y % H, s.r, 0, Math.PI*2);
+    ctx.fillStyle = \`rgba(100,160,255,\${s.a})\`;
+    ctx.fill();
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+
+// ── LOADER ──
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hidden');
+    // Hero animations
+    setTimeout(() => {
+      document.getElementById('heroLogo').classList.add('visible');
+      document.getElementById('heroTitle').classList.add('visible');
+      document.getElementById('heroSub').classList.add('visible');
+      document.getElementById('heroBtns').classList.add('visible');
+    }, 300);
+  }, 2600);
+});
+
+// ── SCROLL ANIMATIONS ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, {threshold: 0.15});
+
+document.querySelectorAll(
+  '.section-label,.section-title,.divider,.problem-card,.service-card,.process-step,.quality-item,.plan-card,.expertise-item,.about-visual,.cta-headline,.contact-grid'
+).forEach(el => observer.observe(el));
+
+// ── NAVBAR SCROLL ──
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', scrollY > 60);
+});
+
+// ── FLOATING PARTICLES ──
+function createParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  const size = 2 + Math.random() * 4;
+  const colors = ['rgba(30,123,255,0.6)','rgba(122,60,255,0.5)','rgba(30,123,255,0.3)'];
+  p.style.cssText = \`
+    width:\${size}px;height:\${size}px;
+    left:\${Math.random()*100}vw;
+    background:\${colors[Math.floor(Math.random()*colors.length)]};
+    animation-duration:\${8+Math.random()*12}s;
+    animation-delay:\${Math.random()*8}s;
+  \`;
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), 22000);
+}
+setInterval(createParticle, 600);
+
+// ── SMOOTH ANCHOR ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
+HTMLEOF
+
+echo "File created, now replacing placeholders..."
+wc -l /mnt/user-data/outputs/scriptech.html
+Output
